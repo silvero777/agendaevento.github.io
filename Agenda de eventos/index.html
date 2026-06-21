@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de Eventos Inteligente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Agenda de Eventos Inteligente</h1>
+
+    <section class="card">
+      <h2>Formulario de evento</h2>
+      <form id="event-form">
+        <div class="field-group">
+          <label for="title">Título</label>
+          <input id="title" name="title" type="text" required placeholder="Nombre del evento" />
+        </div>
+
+        <div class="field-group">
+          <label for="date">Fecha</label>
+          <input id="date" name="date" type="date" required />
+        </div>
+
+        <div class="field-group">
+          <label for="description">Descripción</label>
+          <textarea id="description" name="description" rows="4" placeholder="Descripción breve del evento"></textarea>
+        </div>
+
+        <input type="hidden" id="event-id" />
+        <button type="submit" id="save-button">Agregar evento</button>
+      </form>
+      <div id="form-message" class="message"></div>
+    </section>
+
+    <section class="card filters">
+      <h2>Filtros de fecha</h2>
+      <div class="field-row">
+        <div class="field-group">
+          <label for="filter-from">Desde</label>
+          <input id="filter-from" type="date" />
+        </div>
+        <div class="field-group">
+          <label for="filter-to">Hasta</label>
+          <input id="filter-to" type="date" />
+        </div>
+      </div>
+      <div class="actions">
+        <button id="filter-button" type="button">Aplicar filtros</button>
+        <button id="clear-filter-button" type="button" class="secondary">Mostrar todos</button>
+        <button id="export-pdf-button" type="button" class="secondary">Exportar PDF</button>
+      </div>
+      <div id="filter-message" class="message"></div>
+    </section>
+
+    <section class="card events">
+      <h2>Eventos</h2>
+      <div id="events-count" class="count"></div>
+      <div id="events-list"></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
